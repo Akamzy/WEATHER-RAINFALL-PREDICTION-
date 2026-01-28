@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ML Models Interface</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🤖 Machine Learning Models Interface</h1>
+            <p>Interactive interface for scikit-learn models</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-button active" onclick="showTab('medical')">Medical Charges</button>
+            <button class="tab-button" onclick="showTab('rain-logistic')">Rain Prediction (Logistic)</button>
+            <button class="tab-button" onclick="showTab('rain-tree')">Rain Prediction (Decision Tree)</button>
+        </div>
+
+        <!-- Medical Charges Tab -->
+        <div id="medical" class="tab-content active">
+            <div class="card">
+                <h2>Medical Charges Prediction</h2>
+                <p>Predict medical charges based on patient information</p>
+                
+                <div class="button-group">
+                    <button onclick="trainMedicalModel()" class="btn btn-primary">Train Model</button>
+                    <div id="medical-training-status" class="status"></div>
+                </div>
+
+                <form id="medical-form" onsubmit="predictMedical(event)">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="age">Age:</label>
+                            <input type="number" id="age" name="age" min="18" max="100" value="30" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="bmi">BMI:</label>
+                            <input type="number" id="bmi" name="bmi" min="15" max="50" step="0.1" value="25" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="children">Children:</label>
+                            <input type="number" id="children" name="children" min="0" max="10" value="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="smoker">Smoker:</label>
+                            <select id="smoker" name="smoker" required>
+                                <option value="no">No</option>
+                                <option value="yes">Yes</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="sex">Sex:</label>
+                            <select id="sex" name="sex" required>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="region">Region:</label>
+                            <select id="region" name="region" required>
+                                <option value="southwest">Southwest</option>
+                                <option value="southeast">Southeast</option>
+                                <option value="northwest">Northwest</option>
+                                <option value="northeast">Northeast</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-success">Predict Charges</button>
+                </form>
+
+                <div id="medical-result" class="result"></div>
+            </div>
+        </div>
+
+        <!-- Rain Prediction Logistic Tab -->
+        <div id="rain-logistic" class="tab-content">
+            <div class="card">
+                <h2>Rain Prediction (Logistic Regression)</h2>
+                <p>Predict if it will rain tomorrow based on weather conditions</p>
+                
+                <div class="button-group">
+                    <button onclick="trainRainLogistic()" class="btn btn-primary">Train Model</button>
+                    <div id="rain-logistic-training-status" class="status"></div>
+                </div>
+
+                <form id="rain-logistic-form" onsubmit="predictRainLogistic(event)">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="logistic-mintemp">Min Temperature (°C):</label>
+                            <input type="number" id="logistic-mintemp" name="MinTemp" step="0.1" value="15" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="logistic-maxtemp">Max Temperature (°C):</label>
+                            <input type="number" id="logistic-maxtemp" name="MaxTemp" step="0.1" value="25" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="logistic-rainfall">Rainfall (mm):</label>
+                            <input type="number" id="logistic-rainfall" name="Rainfall" step="0.1" value="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="logistic-humidity9am">Humidity 9am (%):</label>
+                            <input type="number" id="logistic-humidity9am" name="Humidity9am" min="0" max="100" value="70" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="logistic-humidity3pm">Humidity 3pm (%):</label>
+                            <input type="number" id="logistic-humidity3pm" name="Humidity3pm" min="0" max="100" value="50" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="logistic-pressure9am">Pressure 9am (hPa):</label>
+                            <input type="number" id="logistic-pressure9am" name="Pressure9am" step="0.1" value="1015" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="logistic-pressure3pm">Pressure 3pm (hPa):</label>
+                            <input type="number" id="logistic-pressure3pm" name="Pressure3pm" step="0.1" value="1013" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="logistic-windspeed9am">Wind Speed 9am (km/h):</label>
+                            <input type="number" id="logistic-windspeed9am" name="WindSpeed9am" step="0.1" value="20" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="logistic-windspeed3pm">Wind Speed 3pm (km/h):</label>
+                            <input type="number" id="logistic-windspeed3pm" name="WindSpeed3pm" step="0.1" value="25" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="logistic-raintoday">Rain Today:</label>
+                            <select id="logistic-raintoday" name="RainToday" required>
+                                <option value="No">No</option>
+                                <option value="Yes">Yes</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="logistic-winddir9am">Wind Direction 9am:</label>
+                            <select id="logistic-winddir9am" name="WindDir9am" required>
+                                <option value="N">N</option>
+                                <option value="NE">NE</option>
+                                <option value="E">E</option>
+                                <option value="SE">SE</option>
+                                <option value="S">S</option>
+                                <option value="SW">SW</option>
+                                <option value="W">W</option>
+                                <option value="NW">NW</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="logistic-winddir3pm">Wind Direction 3pm:</label>
+                            <select id="logistic-winddir3pm" name="WindDir3pm" required>
+                                <option value="N">N</option>
+                                <option value="NE">NE</option>
+                                <option value="E">E</option>
+                                <option value="SE">SE</option>
+                                <option value="S">S</option>
+                                <option value="SW">SW</option>
+                                <option value="W">W</option>
+                                <option value="NW">NW</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-success">Predict Rain</button>
+                </form>
+
+                <div id="rain-logistic-result" class="result"></div>
+            </div>
+        </div>
+
+        <!-- Rain Prediction Tree Tab -->
+        <div id="rain-tree" class="tab-content">
+            <div class="card">
+                <h2>Rain Prediction (Decision Tree / Random Forest)</h2>
+                <p>Predict if it will rain tomorrow using decision tree or random forest</p>
+                
+                <div class="button-group">
+                    <label for="model-type">Model Type:</label>
+                    <select id="model-type">
+                        <option value="decision_tree">Decision Tree</option>
+                        <option value="random_forest">Random Forest</option>
+                    </select>
+                    <label for="max-depth">Max Depth:</label>
+                    <input type="number" id="max-depth" min="1" max="20" value="10" style="width: 80px;">
+                    <button onclick="trainRainTree()" class="btn btn-primary">Train Model</button>
+                    <div id="rain-tree-training-status" class="status"></div>
+                </div>
+
+                <form id="rain-tree-form" onsubmit="predictRainTree(event)">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="tree-mintemp">Min Temperature (°C):</label>
+                            <input type="number" id="tree-mintemp" name="MinTemp" step="0.1" value="15" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="tree-maxtemp">Max Temperature (°C):</label>
+                            <input type="number" id="tree-maxtemp" name="MaxTemp" step="0.1" value="25" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="tree-rainfall">Rainfall (mm):</label>
+                            <input type="number" id="tree-rainfall" name="Rainfall" step="0.1" value="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="tree-humidity9am">Humidity 9am (%):</label>
+                            <input type="number" id="tree-humidity9am" name="Humidity9am" min="0" max="100" value="70" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="tree-humidity3pm">Humidity 3pm (%):</label>
+                            <input type="number" id="tree-humidity3pm" name="Humidity3pm" min="0" max="100" value="50" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="tree-pressure9am">Pressure 9am (hPa):</label>
+                            <input type="number" id="tree-pressure9am" name="Pressure9am" step="0.1" value="1015" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="tree-pressure3pm">Pressure 3pm (hPa):</label>
+                            <input type="number" id="tree-pressure3pm" name="Pressure3pm" step="0.1" value="1013" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="tree-windspeed9am">Wind Speed 9am (km/h):</label>
+                            <input type="number" id="tree-windspeed9am" name="WindSpeed9am" step="0.1" value="20" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="tree-windspeed3pm">Wind Speed 3pm (km/h):</label>
+                            <input type="number" id="tree-windspeed3pm" name="WindSpeed3pm" step="0.1" value="25" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="tree-raintoday">Rain Today:</label>
+                            <select id="tree-raintoday" name="RainToday" required>
+                                <option value="No">No</option>
+                                <option value="Yes">Yes</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="tree-winddir9am">Wind Direction 9am:</label>
+                            <select id="tree-winddir9am" name="WindDir9am" required>
+                                <option value="N">N</option>
+                                <option value="NE">NE</option>
+                                <option value="E">E</option>
+                                <option value="SE">SE</option>
+                                <option value="S">S</option>
+                                <option value="SW">SW</option>
+                                <option value="W">W</option>
+                                <option value="NW">NW</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="tree-winddir3pm">Wind Direction 3pm:</label>
+                            <select id="tree-winddir3pm" name="WindDir3pm" required>
+                                <option value="N">N</option>
+                                <option value="NE">NE</option>
+                                <option value="E">E</option>
+                                <option value="SE">SE</option>
+                                <option value="S">S</option>
+                                <option value="SW">SW</option>
+                                <option value="W">W</option>
+                                <option value="NW">NW</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-success">Predict Rain</button>
+                </form>
+
+                <div id="rain-tree-result" class="result"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
+

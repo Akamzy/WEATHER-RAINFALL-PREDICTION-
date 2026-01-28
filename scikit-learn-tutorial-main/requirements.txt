@@ -1,0 +1,9 @@
+plotly
+pandas
+seaborn
+matplotlib
+numpy
+scikit-learn
+streamlit
+flask
+flask-cors
